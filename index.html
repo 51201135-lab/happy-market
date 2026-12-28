@@ -154,6 +154,26 @@
             border-radius: 1rem;
             touch-action: none;
         }
+
+        /* 點擊按鈕彈出泡泡特效 */
+        @keyframes bubblePop {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25);
+                opacity: 0;
+            }
+        }
+        .click-bubble {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 9999px;
+            z-index: 9999;
+            animation: bubblePop 0.65s ease-out forwards;
+            box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.12), inset 2px 2px 5px rgba(255, 255, 255, 0.85);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -222,7 +242,7 @@
                         <label for="input-user-name" class="block text-base sm:text-lg font-black text-[#3B2414] mb-1">
                             1. 請輸入長輩姓名或編號（自動綁定前測紀錄）
                         </label>
-                        <input type="text" id="input-user-name" placeholder="例如：王阿嬤 或 A01" value="王阿嬤" oninput="checkUserPretestStatus()"
+                        <input type="text" id="input-user-name" placeholder="輸入名字" value="" oninput="checkUserPretestStatus()"
                                class="w-full text-lg sm:text-xl font-bold px-3.5 py-2 rounded-xl border-2 border-[#8C6239] bg-[#FAF3E3] focus:outline-none focus:border-[#B92B27]">
                         <div id="user-history-status" class="mt-1.5 text-xs sm:text-sm font-bold text-[#2E7D43] bg-[#E8F5E9] px-3 py-1 rounded-xl border border-[#A5D6A7]">
                             💡 系統會自動記住長輩姓名，做過「第 0 週（前測）」後下次會自動載入紀錄！
@@ -265,41 +285,26 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="store-choice-cards">
                             <!-- 傳統菜市場 -->
                             <button type="button" onclick="selectTargetStore('market')" id="choice-store-market"
-                                    class="senior-btn text-left p-3 rounded-2xl border-4 border-[#B92B27] bg-[#FEF2F2] flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-3xl">🥬</span>
-                                        <span class="bg-[#B92B27] text-white text-[11px] font-black px-2 py-0.5 rounded-full badge-sel">已選擇</span>
-                                    </div>
-                                    <h3 class="text-lg sm:text-xl font-black text-[#8B261D] mt-1">傳統菜市場</h3>
-                                    <p class="text-xs font-bold text-[#5C3A21] mt-0.5">人情味滿滿的早市生鮮攤位</p>
-                                </div>
+                                    class="senior-btn text-center p-3.5 rounded-2xl border-4 border-[#B92B27] bg-[#FEF2F2] flex flex-col items-center justify-center relative">
+                                <span class="bg-[#B92B27] text-white text-[11px] font-black px-2 py-0.5 rounded-full badge-sel absolute top-2 right-2">已選擇</span>
+                                <span class="text-5xl sm:text-6xl my-1">🥬</span>
+                                <h3 class="text-lg sm:text-xl font-black text-[#8B261D]">傳統菜市場</h3>
                             </button>
 
                             <!-- 神機妙蒜 -->
                             <button type="button" onclick="selectTargetStore('pxmart')" id="choice-store-pxmart"
-                                    class="senior-btn text-left p-3 rounded-2xl border-2 border-[#8C6239] bg-white hover:bg-[#EFF6FF] flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-3xl">🏪</span>
-                                        <span class="hidden bg-[#1E4D8C] text-white text-[11px] font-black px-2 py-0.5 rounded-full badge-sel">已選擇</span>
-                                    </div>
-                                    <h3 class="text-lg sm:text-xl font-black text-[#1E4D8C] mt-1">神機妙蒜</h3>
-                                    <p class="text-xs font-bold text-[#5C3A21] mt-0.5">社區超市，有泡麵與日常雜貨</p>
-                                </div>
+                                    class="senior-btn text-center p-3.5 rounded-2xl border-2 border-[#8C6239] bg-white hover:bg-[#EFF6FF] flex flex-col items-center justify-center relative">
+                                <span class="hidden bg-[#1E4D8C] text-white text-[11px] font-black px-2 py-0.5 rounded-full badge-sel absolute top-2 right-2">已選擇</span>
+                                <span class="text-5xl sm:text-6xl my-1">🏪</span>
+                                <h3 class="text-lg sm:text-xl font-black text-[#1E4D8C]">神機妙蒜</h3>
                             </button>
 
                             <!-- 鮮在買 -->
                             <button type="button" onclick="selectTargetStore('hypermarket')" id="choice-store-hypermarket"
-                                    class="senior-btn text-left p-3 rounded-2xl border-2 border-[#8C6239] bg-white hover:bg-[#FFF7ED] flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-3xl">🏬</span>
-                                        <span class="hidden bg-[#D97706] text-white text-[11px] font-black px-2 py-0.5 rounded-full badge-sel">已選擇</span>
-                                    </div>
-                                    <h3 class="text-lg sm:text-xl font-black text-[#B45309] mt-1">鮮在買</h3>
-                                    <p class="text-xs font-bold text-[#5C3A21] mt-0.5">寬敞量販店，家電、娛樂通通有</p>
-                                </div>
+                                    class="senior-btn text-center p-3.5 rounded-2xl border-2 border-[#8C6239] bg-white hover:bg-[#FFF7ED] flex flex-col items-center justify-center relative">
+                                <span class="hidden bg-[#D97706] text-white text-[11px] font-black px-2 py-0.5 rounded-full badge-sel absolute top-2 right-2">已選擇</span>
+                                <span class="text-5xl sm:text-6xl my-1">🏬</span>
+                                <h3 class="text-lg sm:text-xl font-black text-[#B45309]">鮮在買</h3>
                             </button>
                         </div>
                     </div>
@@ -796,12 +801,12 @@
             </div>
             <!-- 姓名搜尋列 -->
             <div class="flex flex-wrap items-center gap-2 mb-4 bg-[#FAF3E3] p-3 rounded-2xl border-2 border-[#C8B28E]">
-                <label for="progress-search-name" class="font-black text-[#3B2414] whitespace-nowrap">🔍 搜尋受試者姓名：</label>
-                <input type="text" id="progress-search-name" oninput="renderProgressReport()" placeholder="輸入姓名（例如：王阿嬤 或 A01）"
+                <label for="progress-search-name" class="font-black text-[#3B2414] whitespace-nowrap">🔍 搜尋受試者全名：</label>
+                <input type="text" id="progress-search-name" oninput="renderProgressReport()" placeholder="請輸入完整姓名（保護隱私，需全名相符）"
                        class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border-2 border-[#8C6239] bg-white font-bold text-[#2B1E16] focus:outline-none focus:border-[#B92B27]">
                 <button type="button" onclick="document.getElementById('progress-search-name').value=''; renderProgressReport();"
                         class="senior-btn px-4 py-2 rounded-xl bg-[#5C3A21] hover:bg-[#3B2414] text-white font-black text-sm">
-                    顯示全部
+                    清除
                 </button>
             </div>
             <div id="radar-chart-container" class="flex flex-col items-center justify-center mb-5"></div>
@@ -984,6 +989,8 @@
         function returnHome() {
             if (state.streetLoopId) cancelAnimationFrame(state.streetLoopId);
             if (state.memorizeTimerId) clearInterval(state.memorizeTimerId);
+            const nameInput = document.getElementById('input-user-name');
+            if (nameInput) nameInput.value = '';
             checkUserPretestStatus();
             showScreen('screen-home');
         }
@@ -1080,6 +1087,81 @@
                     osc.connect(g); g.connect(ctx.destination);
                     osc.start(t); osc.stop(t + 0.45);
                 });
+            } catch (e) { console.warn(e); }
+        }
+
+        function playBubblePopSound() {
+            try {
+                const ctx = getAudioCtx();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340 + Math.random() * 140, now);
+                osc.frequency.exponentialRampToValueAtTime(980 + Math.random() * 220, now + 0.085);
+                g.gain.setValueAtTime(0.22, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                osc.connect(g);
+                g.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } catch (e) { console.warn(e); }
+        }
+
+        function playMoneySound(amt) {
+            try {
+                const ctx = getAudioCtx();
+                const now = ctx.currentTime;
+                if (amt >= 100) {
+                    // 紙鈔：輕快柔和的紙張「唰！」聲
+                    const len = Math.floor(ctx.sampleRate * 0.14);
+                    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) {
+                        d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+                    }
+                    const src = ctx.createBufferSource();
+                    src.buffer = buf;
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 1800;
+                    filter.Q.value = 0.8;
+                    const g = ctx.createGain();
+                    g.gain.setValueAtTime(0.32, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                    src.connect(filter);
+                    filter.connect(g);
+                    g.connect(ctx.destination);
+                    src.start(now);
+                } else {
+                    // 真實硬幣：多組非整數倍高頻金屬諧波「叮呤！」
+                    const base = 2400 + (amt === 50 ? 250 : amt === 10 ? 500 : amt === 5 ? 800 : 1100);
+                    const freqs = [base, base * 1.52, base * 2.13, base * 2.71];
+                    freqs.forEach((f, idx) => {
+                        const osc = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now);
+                        const vol = 0.14 / (idx + 1);
+                        g.gain.setValueAtTime(vol, now);
+                        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.28 + idx * 0.04);
+                        osc.connect(g);
+                        g.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.4);
+                    });
+                    // 第二下輕微彈跳「叮」
+                    const osc2 = ctx.createOscillator();
+                    const g2 = ctx.createGain();
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(base * 1.02, now + 0.085);
+                    g2.gain.setValueAtTime(0.09, now + 0.085);
+                    g2.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+                    osc2.connect(g2);
+                    g2.connect(ctx.destination);
+                    osc2.start(now + 0.085);
+                    osc2.stop(now + 0.36);
+                }
             } catch (e) { console.warn(e); }
         }
 
@@ -1400,13 +1482,12 @@
             const st = STORE_DATA[state.targetStore];
             document.getElementById('memorize-store-title').textContent = `今日要去【${st.name}】採買的清單`;
             document.getElementById('memorize-list-grid').innerHTML = state.shoppingList.map(i =>
-                `<div class="bg-[#FFFDF9] border-2 border-[#8C6239] rounded-2xl p-4 flex items-center justify-between shadow">
-                    <div>
-                        <span class="text-2xl font-black">${i.emoji} ${i.name}</span>
-                        ${i.promoLabel ? `<div class="inline-block ml-2 px-2 py-0.5 rounded-lg bg-[#FEE2E2] text-[#B92B27] text-xs font-black border border-[#FCA5A5]">${i.promoLabel}</div>` : ''}
-                    </div>
-                    <div class="text-right">
-                        ${i.promoType && i.promoType !== 'bogo' ? `<div class="text-xs line-through text-[#8C6239]">$${i.origPrice}</div>` : ''}
+                `<div class="bg-[#FFFDF9] border-2 border-[#8C6239] rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow gap-1.5 relative">
+                    ${i.promoLabel ? `<div class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-[#FEE2E2] text-[#B92B27] text-xs font-black border border-[#FCA5A5]">${i.promoLabel}</div>` : ''}
+                    <span class="text-6xl sm:text-7xl my-1">${i.emoji}</span>
+                    <span class="text-xl sm:text-2xl font-black text-[#3B2414]">${i.name}</span>
+                    <div class="flex items-baseline gap-1.5">
+                        ${i.promoType && i.promoType !== 'bogo' ? `<span class="text-xs line-through text-[#8C6239]">$${i.origPrice}</span>` : ''}
                         <span class="text-xl font-black text-[#B92B27]">$${i.price}</span>
                     </div>
                 </div>`
@@ -1728,8 +1809,8 @@
             st.items.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'senior-btn bg-[#FFFDF9] hover:bg-[#FEF3C7] rounded-2xl p-4 border-2 border-[#8C6239] flex flex-col items-center gap-1';
-                btn.innerHTML = `<span class="text-5xl">${item.emoji}</span><span class="text-lg font-black text-[#3B2414]">${item.name}</span><span class="text-base font-black text-[#B92B27]">$${item.price}</span>`;
+                btn.className = 'senior-btn bg-[#FFFDF9] hover:bg-[#FEF3C7] rounded-2xl p-3.5 border-2 border-[#8C6239] flex flex-col items-center gap-1';
+                btn.innerHTML = `<span class="text-6xl sm:text-7xl">${item.emoji}</span><span class="text-base sm:text-lg font-black text-[#3B2414] leading-tight">${item.name}</span><span class="text-base font-black text-[#B92B27]">$${item.price}</span>`;
                 btn.onclick = () => { state.bag.push({ ...item, uid: Date.now() + Math.random() }); renderBag(); };
                 shelf.appendChild(btn);
             });
@@ -1988,6 +2069,7 @@
                 speak('請先在左側輸入折抵後的應付總金額，才能投錢喔！');
                 return;
             }
+            playMoneySound(amt);
             state.paidItems.push(amt);
             state.paidTotal += amt;
             renderPaymentTray();
@@ -2070,24 +2152,27 @@
 
         function renderProgressReport() {
             const allRecords = getRecords();
-            const keyword = (document.getElementById('progress-search-name')?.value || '').trim().toLowerCase();
+            const keyword = (document.getElementById('progress-search-name')?.value || '').trim();
+            // 保護隱私：必須輸入完整姓名（完全相符）才會顯示該受試者紀錄
             const records = keyword
-                ? allRecords.filter(r => (r.name || '').toLowerCase().includes(keyword))
-                : allRecords;
+                ? allRecords.filter(r => (r.name || '').trim() === keyword)
+                : [];
 
-            document.getElementById('progress-table-body').innerHTML = records.length === 0
-                ? `<tr><td colspan="9" class="p-4 text-center font-bold text-[#8C6239]">${keyword ? `找不到姓名包含「${keyword}」的訓練紀錄喔！` : '尚無訓練紀錄，快去玩一次吧！'}</td></tr>`
-                : records.slice().reverse().map(r => `<tr class="border-b border-[#E5D3B3]">
-                    <td class="p-2 font-black">第 ${r.week} 週</td>
-                    <td class="p-2">${r.name}</td>
-                    <td class="p-2">${r.store || '-'}</td>
-                    <td class="p-2 font-bold">${r.calC !== undefined ? `${r.calC}/4` : `${r.cal}%`}</td>
-                    <td class="p-2 font-bold">${r.memC !== undefined ? `${r.memC}/3` : `${r.mem}%`}</td>
-                    <td class="p-2 font-bold">${r.shopC !== undefined ? `${r.shopC}/1` : `${r.shop}%`}</td>
-                    <td class="p-2 font-bold">${r.mathC !== undefined ? `${r.mathC}/1` : `${r.math}%`}</td>
-                    <td class="p-2 text-xs text-[#8B261D]">偷看${r.peekCount ?? 0}/錯${r.errCount ?? 0}</td>
-                    <td class="p-2 text-xs">${r.date}</td>
-                </tr>`).join('');
+            document.getElementById('progress-table-body').innerHTML = !keyword
+                ? '<tr><td colspan="9" class="p-4 text-center font-bold text-[#8C6239]">🔒 為了保護受試者隱私，請在上方輸入「完整姓名」後查詢紀錄。</td></tr>'
+                : (records.length === 0
+                    ? `<tr><td colspan="9" class="p-4 text-center font-bold text-[#8C6239]">找不到與「${keyword}」完全相符的訓練紀錄喔！</td></tr>`
+                    : records.slice().reverse().map(r => `<tr class="border-b border-[#E5D3B3]">
+                        <td class="p-2 font-black">第 ${r.week} 週</td>
+                        <td class="p-2">${r.name}</td>
+                        <td class="p-2">${r.store || '-'}</td>
+                        <td class="p-2 font-bold">${r.calC !== undefined ? `${r.calC}/4` : `${r.cal}%`}</td>
+                        <td class="p-2 font-bold">${r.memC !== undefined ? `${r.memC}/3` : `${r.mem}%`}</td>
+                        <td class="p-2 font-bold">${r.shopC !== undefined ? `${r.shopC}/1` : `${r.shop}%`}</td>
+                        <td class="p-2 font-bold">${r.mathC !== undefined ? `${r.mathC}/1` : `${r.math}%`}</td>
+                        <td class="p-2 text-xs text-[#8B261D]">偷看${r.peekCount ?? 0}/錯${r.errCount ?? 0}</td>
+                        <td class="p-2 text-xs">${r.date}</td>
+                    </tr>`).join(''));
             renderRadarChart(records);
         }
 
@@ -2112,6 +2197,34 @@
             const prePoly = preVals ? `<polygon points="${preVals.map((v, i) => pt(v, i).join(',')).join(' ')}" fill="rgba(185,43,39,0.12)" stroke="#B92B27" stroke-width="2" stroke-dasharray="5,4"/>` : '';
             c.innerHTML = `<svg width="320" height="290" viewBox="0 0 320 290">${grid}${axes}${prePoly}<polygon points="${latestPoly}" fill="rgba(46,125,67,0.28)" stroke="#2E7D43" stroke-width="3"/></svg><div class="flex gap-4 text-xs font-black"><span class="text-[#2E7D43]">■ 最新紀錄（第 ${latest.week} 週）</span>${preVals ? '<span class="text-[#B92B27]">-- 前測基準（第 0 週）</span>' : ''}</div>`;
         }
+
+        // ==================== 全域按鈕點擊泡泡特效 ====================
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn || btn.disabled) return;
+            playBubblePopSound();
+            const rect = btn.getBoundingClientRect();
+            const originX = e.clientX || (rect.left + rect.width / 2);
+            const originY = e.clientY || (rect.top + rect.height / 2);
+            const colors = ['#FDE68A', '#FCA5A5', '#93C5FD', '#86EFAC', '#FDBA74', '#E9D5FF'];
+
+            for (let i = 0; i < 8; i++) {
+                const bubble = document.createElement('span');
+                bubble.className = 'click-bubble';
+                const size = 10 + Math.random() * 14;
+                const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.5;
+                const dist = 34 + Math.random() * 44;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${originX}px`;
+                bubble.style.top = `${originY}px`;
+                bubble.style.backgroundColor = colors[i % colors.length];
+                bubble.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
+                bubble.style.setProperty('--by', `${Math.sin(angle) * dist - 14}px`);
+                document.body.appendChild(bubble);
+                setTimeout(() => bubble.remove(), 680);
+            }
+        });
 
         window.onload = function () { checkUserPretestStatus(); };
     </script>
